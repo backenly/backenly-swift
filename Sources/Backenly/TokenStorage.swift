@@ -31,6 +31,7 @@ public actor KeychainTokenStorage: TokenStorage {
     public let service: String
     public let account: String
     public let accessGroup: String?
+    private var memoryFallback: String?
 
     public init(
         service: String = "com.backenly.sdk",
@@ -61,13 +62,17 @@ public actor KeychainTokenStorage: TokenStorage {
 
         var item: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &item)
-        guard status == errSecSuccess, let data = item as? Data else {
-            return nil
+        if status == errSecSuccess, let data = item as? Data {
+            return String(data: data, encoding: .utf8)
         }
-        return String(data: data, encoding: .utf8)
+        if status == errSecItemNotFound {
+            return memoryFallback
+        }
+        return memoryFallback
     }
 
     public func set(_ token: String?) async {
+        memoryFallback = token
         let query = baseQuery()
         guard let token, !token.isEmpty, let data = token.data(using: .utf8) else {
             SecItemDelete(query as CFDictionary)
