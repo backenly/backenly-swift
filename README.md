@@ -2,7 +2,7 @@
 
 The Swift SDK for [Backenly](https://backenly.com).
 
-This SDK is in development and has no release yet.
+This SDK is planned and has no code yet. Contributions are welcome.
 
 ## Contributing
 
