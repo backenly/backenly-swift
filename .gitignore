@@ -1,0 +1,21 @@
+# build output
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+
+# env and secrets (never commit real values; only *.example may be tracked)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
